@@ -1,0 +1,210 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Netflix Style Player</title>
+
+        <style>
+        body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0b0b0b;
+        color: white;
+        }
+
+        .container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 20px;
+        }
+
+        /* Video Wrapper */
+        .video-wrapper {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: black;
+        overflow: hidden;
+        border-radius: 10px;
+        }
+
+        /* Thumbnail */
+        .thumbnail {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        }
+
+        /* Overlay */
+        .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: 0.4s;
+        }
+
+        /* Play Button */
+        .play-btn {
+        width: 70px;
+        height: 70px;
+        background: rgba(255,0,0,0.85);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: 0.3s;
+        }
+
+        .play-btn:hover {
+        transform: scale(1.1);
+        }
+
+        .play-btn::before {
+        content: '';
+        border-left: 18px solid white;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        }
+
+        /* Title */
+        .title {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        font-size: 32px;
+        font-weight: bold;
+        }
+
+        /* Fake Netflix Logo */
+        .logo {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 26px;
+        font-weight: bold;
+        color: red;
+        }
+
+        /* Video */
+        video {
+        width: 100%;
+        height: 100%;
+        display: none;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+        }
+
+        /* Related */
+        .related {
+        margin-top: 30px;
+        }
+
+        .related h2 {
+        margin-bottom: 15px;
+        }
+
+        .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+        }
+
+        .card {
+        overflow: hidden;
+        border-radius: 8px;
+        cursor: pointer;
+        }
+
+        .card img {
+        width: 100%;
+        display: block;
+        transition: 0.3s;
+        }
+
+        .card:hover img {
+        transform: scale(1.1);
+        }
+        </style>
+        </head>
+
+        <body>
+
+        <div class="container">
+
+        <!-- Video Player -->
+        <div class="video-wrapper">
+            
+            <!-- Thumbnail -->
+            <img id="thumbnail" class="thumbnail" src="Thumnail.jpg" />
+
+            <!-- Overlay -->
+            <div class="overlay" id="overlay">
+            <div class="play-btn" onclick="playVideo()"></div>
+            </div>
+
+            <!-- Logo & Title -->
+            <div class="logo">VOD HUB</div>
+            <div class="title">OFFICIAL TRAILER</div>
+
+            <!-- Video (LOCAL / SERVER) -->
+            <video id="videoPlayer" controls preload="metadata">
+            <source src="video.mp4" type="video/mp4">
+            Browser tidak mendukung video.
+            </video>
+
+        </div>
+
+        <!-- Related -->
+        <div class="related">
+            <h2>Related Series</h2>
+            <div class="grid">
+            <div class="card"><img src="JNE03085.JPG"></div>
+            <div class="card"><img src="JNE03127.JPG"></div>
+            <div class="card"><img src="JNE03167.JPG"></div>
+            <div class="card"><img src="JNE03193.JPG"></div>
+            </div>
+        </div>
+
+        </div>
+
+        <script>
+        function playVideo() {
+        const video = document.getElementById("videoPlayer");
+        const overlay = document.getElementById("overlay");
+        const thumbnail = document.getElementById("thumbnail"); // 🔥 tambah ini
+
+        video.style.display = "block";
+
+        setTimeout(() => {
+            video.style.opacity = "1";
+        }, 50);
+
+        // Hilangkan overlay
+        overlay.style.opacity = "0";
+        setTimeout(() => overlay.style.display = "none", 400);
+
+        // 🔥 Hilangkan thumbnail
+        thumbnail.style.opacity = "0";
+        setTimeout(() => thumbnail.style.display = "none", 400);
+
+        const v = document.getElementById("videoPlayer"); 
+        v.muted = false;
+        v.volume = 1; 
+
+          video.play().then(() => {
+            console.log("Video play + audio aktif");
+        }).catch(err => {
+            console.log("Error:", err);
+        });
+    }
+      
+        </script>
+
+        </body>
+        </html>
